@@ -705,6 +705,11 @@ section h2.font-serif {
   padding-bottom: clamp(86px, 9vw, 120px);
 }
 
+.faq-section {
+  padding-top: clamp(64px, 6vw, 84px);
+  padding-bottom: clamp(64px, 6vw, 84px);
+}
+
 .contact-section {
   padding-top: clamp(64px, 6vw, 84px);
   padding-bottom: clamp(56px, 5vw, 72px);
@@ -727,12 +732,12 @@ section h2.font-serif {
 }
 
 .faq-intro {
-  margin-bottom: clamp(42px, 5vw, 60px);
+  margin-bottom: clamp(30px, 4vw, 44px);
 }
 
 .faq-list {
   display: grid;
-  gap: 14px;
+  gap: 10px;
 }
 
 .faq-item {
@@ -755,31 +760,31 @@ section h2.font-serif {
   width: 100%;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
-  padding: 24px 26px;
+  gap: 20px;
+  padding: 18px 22px;
   text-align: left;
 }
 
 .faq-question-text {
   color: #242424;
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.28;
   letter-spacing: 0;
   transition: color 0.2s ease;
 }
 
 .faq-plus {
   display: flex;
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   border: 1px solid #E6E1D8;
   border-radius: 999px;
   color: #5F6368;
-  font-size: 22px;
+  font-size: 18px;
   line-height: 1;
   transition: all 0.25s ease;
 }
@@ -793,9 +798,9 @@ section h2.font-serif {
 
 .faq-answer {
   max-width: 720px;
-  padding: 0 26px 26px;
+  padding: 0 22px 20px;
   color: #50545A;
-  font-size: 15.5px;
+  font-size: 14.5px;
   font-weight: 400;
   line-height: 1.75;
 }
@@ -1042,20 +1047,20 @@ section h2.font-serif {
   }
 
   .faq-list {
-    gap: 12px;
+    gap: 10px;
   }
 
   .faq-question {
-    gap: 18px;
-    padding: 20px;
+    gap: 16px;
+    padding: 17px 18px;
   }
 
   .faq-question-text {
-    font-size: 18px;
+    font-size: 17px;
   }
 
   .faq-answer {
-    padding: 0 20px 22px;
+    padding: 0 18px 18px;
     font-size: 14.5px;
   }
 
