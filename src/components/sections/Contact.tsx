@@ -46,6 +46,9 @@ export default function Contact() {
                   <a href={`mailto:${c.email}`} className="text-[13px] text-slate hover:text-charcoal transition-colors">{c.email}</a>
                 </div>
               ))}
+              <div className="contact-detail">
+                <a href="tel:+919392590385" className="text-[14px] font-semibold text-charcoal hover:text-gold transition-colors tracking-tight">+91 93925 90385</a>
+              </div>
               <div className="contact-detail contact-detail-location">
                 <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-gold">Location</span>
                 <span className="text-[14px] font-semibold text-charcoal">Hitech City, Hyderabad</span>
