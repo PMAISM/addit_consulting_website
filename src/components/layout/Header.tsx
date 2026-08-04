@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
+import Logo from '@/components/ui/Logo'
 
 const navLinks = [
   { label: 'About', href: '#about' },
@@ -36,16 +37,7 @@ export default function Header() {
 
         {/* Logo */}
         <a href="#" className="header-logo">
-          <img
-            src="/logo.png"
-            alt="ADDIT Solutions"
-            style={{
-              height: '42px',
-              width: 'auto',
-              transition: 'filter 0.5s ease',
-              filter: scrolled ? 'none' : 'brightness(0) invert(1)',
-            }}
-          />
+          <Logo inverted={!scrolled} height={38} />
         </a>
 
         {/* Desktop nav */}

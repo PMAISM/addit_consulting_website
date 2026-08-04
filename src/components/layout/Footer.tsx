@@ -1,4 +1,5 @@
 'use client'
+import Logo from '@/components/ui/Logo'
 
 export default function Footer() {
   return (
@@ -8,11 +9,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="footer-brand">
             <div className="mb-6">
-              <img
-                src="/logo.png"
-                alt="ADDIT Solutions"
-                style={{ height: '48px', width: 'auto', filter: 'brightness(0) invert(1)' }}
-              />
+              <Logo inverted height={44} />
             </div>
             <p className="footer-copy">
               We don&apos;t just fill positions — we build delivery capacity that drives measurable results for enterprise organisations.
