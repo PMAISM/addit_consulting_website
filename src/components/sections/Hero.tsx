@@ -116,8 +116,13 @@ export default function Hero() {
                 Request Talent
                 <ArrowRight size={15} />
               </a>
-              <a href="#contact" className="btn-hero-secondary">
-                Schedule Consultation
+              <a
+                href="https://wa.me/919392590385"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-hero-secondary"
+              >
+                WhatsApp Us
               </a>
             </div>
 
