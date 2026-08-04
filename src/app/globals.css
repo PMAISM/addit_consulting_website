@@ -480,14 +480,14 @@ section[id] {
 /* Trusted logo strip */
 .trusted-strip {
   overflow: hidden;
-  padding-top: 42px;
-  padding-bottom: 36px;
+  padding-top: 28px;
+  padding-bottom: 28px;
   border-bottom: 1px solid #E6E1D8;
   background: #F7F5F0;
 }
 
 .trusted-heading-wrap {
-  margin-bottom: 34px;
+  margin-bottom: 0;
   text-align: center;
 }
 
@@ -500,7 +500,7 @@ section[id] {
 }
 
 .trusted-statement {
-  font-size: clamp(18px, 2.2vw, 26px);
+  font-size: clamp(14px, 1.4vw, 18px);
   font-weight: 300;
   color: rgba(36, 36, 36, 0.55);
   text-align: center;
