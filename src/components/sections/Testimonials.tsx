@@ -1,6 +1,6 @@
 'use client'
-import { useRef, useState } from 'react'
-import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const testimonials = [
@@ -28,26 +28,16 @@ const testimonials = [
 ]
 
 export default function Testimonials() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
   const [idx, setIdx] = useState(0)
   const t = testimonials[idx]
 
   return (
-    <section className="bg-white py-32" ref={ref}>
-      <div className="max-w-6xl mx-auto px-8 md:px-12 lg:px-16">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-20"
-        >
+    <section className="section-block section-block-white testimonials-section">
+      <div className="page-container narrow-container">
+        <div className="section-intro testimonials-intro">
           <div>
             <div className="section-label mb-6">Client Perspectives</div>
-            <h2
-              className="font-serif font-light text-charcoal leading-[0.95] tracking-tight"
-              style={{ fontSize: 'clamp(42px, 5vw, 64px)', letterSpacing: '-0.02em' }}
-            >
+            <h2 className="section-heading font-serif">
               What delivery leaders<br />
               <em className="not-italic text-gold-gradient">say about ADDIT.</em>
             </h2>
@@ -69,14 +59,9 @@ export default function Testimonials() {
               <ChevronRight size={16} />
             </button>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="grid lg:grid-cols-[80px_1fr] gap-8 lg:gap-16 items-start"
-        >
+        <div className="testimonial-body">
           {/* Large decorative quotation mark */}
           <div
             className="font-serif text-gold/20 leading-none hidden lg:block"
@@ -122,7 +107,7 @@ export default function Testimonials() {
               </motion.div>
             </AnimatePresence>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
