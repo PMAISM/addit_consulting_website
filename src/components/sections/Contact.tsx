@@ -3,8 +3,7 @@ import { useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 const contacts = [
-  { role: 'IT Head Sales', name: 'Raghu', phone: '+91 99855 41227', email: 'raghavh@additsol.com' },
-  { role: 'Project Associate', name: 'Hema', phone: '+91 93924 74714', email: 'hemalatha@additsol.com' },
+  { role: 'IT Head Sales', name: 'Hemalatha', phone: '+91 93925 90385', emails: ['hemalatha@additsol.com', 'contact@additsol.com'] },
 ]
 
 export default function Contact() {
@@ -43,12 +42,11 @@ export default function Contact() {
                     <span className="text-[11px] font-bold text-charcoal">— {c.name}</span>
                   </div>
                   <a href={`tel:${c.phone.replace(/\s/g, '')}`} className="text-[14px] font-semibold text-charcoal hover:text-gold transition-colors tracking-tight">{c.phone}</a>
-                  <a href={`mailto:${c.email}`} className="text-[13px] text-slate hover:text-charcoal transition-colors">{c.email}</a>
+                  {c.emails.map((email) => (
+                    <a key={email} href={`mailto:${email}`} className="text-[13px] text-slate hover:text-charcoal transition-colors">{email}</a>
+                  ))}
                 </div>
               ))}
-              <div className="contact-detail">
-                <a href="tel:+919392590385" className="text-[14px] font-semibold text-charcoal hover:text-gold transition-colors tracking-tight">+91 93925 90385</a>
-              </div>
               <div className="contact-detail contact-detail-location">
                 <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-gold">Location</span>
                 <span className="text-[14px] font-semibold text-charcoal">Hitech City, Hyderabad</span>
