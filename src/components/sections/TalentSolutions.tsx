@@ -38,6 +38,24 @@ const roles = [
     body: 'Senior executives who shape delivery strategy, build PMO capabilities and lead enterprise-scale transformation programmes.',
     frameworks: 'PMO Head · VP Delivery · C-Suite',
   },
+  {
+    code: 'PMO',
+    title: 'PMO Professionals',
+    body: 'Governance specialists who establish reporting discipline, portfolio visibility, delivery controls and executive-ready programme cadence.',
+    frameworks: 'Governance · Reporting · Controls',
+  },
+  {
+    code: 'AI PM',
+    title: 'AI Project Managers',
+    body: 'Project leaders experienced in AI delivery, model implementation, data coordination and cross-functional execution for emerging technology initiatives.',
+    frameworks: 'AI Delivery · Data · Automation',
+  },
+  {
+    code: 'PC',
+    title: 'Project Co-ordinators',
+    body: 'Execution-focused coordinators who support planning, follow-ups, documentation, stakeholder updates and day-to-day project administration.',
+    frameworks: 'Coordination · Tracking · Documentation',
+  },
 ]
 
 export default function TalentSolutions() {
