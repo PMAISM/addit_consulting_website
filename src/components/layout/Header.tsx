@@ -36,29 +36,16 @@ export default function Header() {
 
         {/* Logo */}
         <a href="#" className="header-logo">
-          <div
-            className={`w-8 h-8 rounded flex items-center justify-center transition-all duration-500 ${
-              scrolled ? 'bg-navy' : 'bg-gold'
-            }`}
-          >
-            <span className="text-[10px] font-black text-white tracking-tight">AD</span>
-          </div>
-          <div>
-            <span
-              className={`font-serif text-[17px] font-semibold tracking-tight block leading-tight transition-colors duration-500 ${
-                scrolled ? 'text-charcoal' : 'text-white'
-              }`}
-            >
-              ADDIT Solutions
-            </span>
-            <span
-              className={`text-[9px] uppercase tracking-[0.15em] font-medium transition-colors duration-500 ${
-                scrolled ? 'text-slate' : 'text-white/50'
-              }`}
-            >
-              Enterprise Delivery Partner
-            </span>
-          </div>
+          <img
+            src="/logo.png"
+            alt="ADDIT Solutions"
+            style={{
+              height: '42px',
+              width: 'auto',
+              transition: 'filter 0.5s ease',
+              filter: scrolled ? 'none' : 'brightness(0) invert(1)',
+            }}
+          />
         </a>
 
         {/* Desktop nav */}

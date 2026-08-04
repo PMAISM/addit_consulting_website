@@ -7,14 +7,12 @@ export default function Footer() {
         <div className="footer-main">
           {/* Brand */}
           <div className="footer-brand">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-8 h-8 bg-gold rounded flex items-center justify-center">
-                <span className="text-[10px] font-black text-white">AD</span>
-              </div>
-              <div>
-                <span className="font-serif text-[17px] font-medium text-white tracking-tight block leading-tight">ADDIT Solutions</span>
-                <span className="text-[9px] uppercase tracking-[0.15em] text-white/40 font-medium">Enterprise Delivery Partner</span>
-              </div>
+            <div className="mb-6">
+              <img
+                src="/logo.png"
+                alt="ADDIT Solutions"
+                style={{ height: '48px', width: 'auto', filter: 'brightness(0) invert(1)' }}
+              />
             </div>
             <p className="footer-copy">
               We don&apos;t just fill positions — we build delivery capacity that drives measurable results for enterprise organisations.
