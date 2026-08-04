@@ -499,6 +499,20 @@ section[id] {
   text-transform: uppercase;
 }
 
+.trusted-statement {
+  font-size: clamp(18px, 2.2vw, 26px);
+  font-weight: 300;
+  color: rgba(36, 36, 36, 0.55);
+  text-align: center;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.trusted-highlight {
+  font-weight: 700;
+  color: rgba(36, 36, 36, 0.80);
+}
+
 /* Landing content sections */
 .section-block {
   position: relative;

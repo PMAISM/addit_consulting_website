@@ -1,49 +1,14 @@
-'use client'
-
-const companies = [
-  'HCL Technologies', 'TCS', 'Capgemini', 'IBM', 'Deloitte',
-  'Tech Mahindra', 'Wipro', 'Infosys', 'Accenture', 'Cognizant',
-  'LTIMindtree', 'Mphasis', 'Hexaware', 'Persistent', 'KPIT',
-]
-
-const doubled = [...companies, ...companies]
-
 export default function TrustedBy() {
   return (
     <section className="trusted-strip">
-
       <div className="page-container trusted-heading-wrap">
-        <p className="trusted-heading">
-          Trusted by enterprise delivery teams
+        <p className="trusted-statement">
+          Trusted by <span className="trusted-highlight">50+</span> enterprise delivery teams across{' '}
+          <span className="trusted-highlight">BFSI</span>,{' '}
+          <span className="trusted-highlight">Technology</span> and{' '}
+          <span className="trusted-highlight">E-Commerce</span>
         </p>
       </div>
-
-      <div className="relative">
-        {/* Fade edges match section background */}
-        <div className="absolute left-0 top-0 bottom-0 w-28 bg-gradient-to-r from-cream to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-28 bg-gradient-to-l from-cream to-transparent z-10 pointer-events-none" />
-
-        <div
-          className="flex gap-14 items-center whitespace-nowrap"
-          style={{ animation: 'marquee-lux 45s linear infinite', width: 'max-content' }}
-        >
-          {doubled.map((name, i) => (
-            <span
-              key={i}
-              className="text-[11px] font-bold uppercase tracking-[0.2em] text-charcoal/25 hover:text-charcoal/50 transition-colors cursor-default flex-shrink-0"
-            >
-              {name}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <style>{`
-        @keyframes marquee-lux {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-      `}</style>
     </section>
   )
 }
