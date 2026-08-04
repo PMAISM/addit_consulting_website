@@ -10,10 +10,10 @@ const doubled = [...companies, ...companies]
 
 export default function TrustedBy() {
   return (
-    <section className="bg-cream py-14 border-b border-border overflow-hidden">
+    <section className="trusted-strip">
 
-      <div className="max-w-7xl mx-auto px-8 md:px-12 lg:px-16 mb-9 text-center">
-        <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-charcoal/30">
+      <div className="page-container trusted-heading-wrap">
+        <p className="trusted-heading">
           Trusted by enterprise delivery teams
         </p>
       </div>

@@ -1,7 +1,3 @@
-'use client'
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-
 const industries = [
   { n: '01', name: 'BFSI & Insurance', sub: 'Banking, financial services, risk and regulatory compliance' },
   { n: '02', name: 'Technology & SaaS', sub: 'Platform engineering, product delivery and software at scale' },
@@ -14,47 +10,29 @@ const industries = [
 ]
 
 export default function Industries() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-
   return (
-    <section id="industries" className="bg-white py-32" ref={ref}>
-      <div className="max-w-7xl mx-auto px-8 md:px-12 lg:px-16">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-20"
-        >
+    <section id="industries" className="section-block section-block-white">
+      <div className="page-container">
+        <div className="section-intro">
           <div>
             <div className="section-label mb-6">Industries We Serve</div>
-            <h2
-              className="font-serif font-light text-charcoal leading-[0.95] tracking-tight"
-              style={{ fontSize: 'clamp(42px, 5vw, 64px)', letterSpacing: '-0.02em' }}
-            >
+            <h2 className="section-heading font-serif">
               Domain fluency<br />
               in every sector<br />
               <em className="not-italic text-gold-gradient">we operate in.</em>
             </h2>
           </div>
-          <p className="text-slate leading-relaxed max-w-sm text-[15px] font-light" style={{ lineHeight: 1.8 }}>
+          <p className="section-lead">
             We match professionals against your industry context and delivery model — ensuring contextual understanding from day one, not after a ramp-up quarter.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="border-t border-border">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4">
-            {industries.map((ind, i) => (
-              <motion.div
+        <div className="industry-list">
+          <div className="industry-grid">
+            {industries.map((ind) => (
+              <div
                 key={ind.n}
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.07 }}
-                className={`group p-8 border-b border-r border-border hover:bg-cream transition-colors duration-200 cursor-default
-                  ${i % 4 === 3 ? 'border-r-0' : ''}
-                  ${i >= industries.length - 4 ? 'lg:border-b-0' : ''}
-                  ${i >= industries.length - 2 ? 'md:border-b-0' : ''}
-                `}
+                className="industry-item group"
               >
                 <span className="block text-[10px] font-bold text-gold/70 tracking-[0.15em] mb-4">{ind.n}</span>
                 <h3
@@ -64,7 +42,7 @@ export default function Industries() {
                   {ind.name}
                 </h3>
                 <p className="text-slate text-[12px] leading-relaxed font-light">{ind.sub}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

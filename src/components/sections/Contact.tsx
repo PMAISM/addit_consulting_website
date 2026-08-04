@@ -1,6 +1,5 @@
 'use client'
-import { useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 const contacts = [
@@ -9,8 +8,6 @@ const contacts = [
 ]
 
 export default function Contact() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
 
@@ -23,31 +20,24 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-white py-32" ref={ref}>
-      <div className="max-w-7xl mx-auto px-8 md:px-12 lg:px-16">
-        <div className="grid lg:grid-cols-[480px_1fr] gap-16 xl:gap-28">
+    <section id="contact" className="section-block section-block-white contact-section">
+      <div className="page-container">
+        <div className="contact-grid">
           {/* Left */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8 }}
-          >
+          <div>
             <div className="section-label mb-6">Start a Requirement</div>
-            <h2
-              className="font-serif font-light text-charcoal leading-[0.95] tracking-tight mb-8"
-              style={{ fontSize: 'clamp(38px, 4vw, 56px)', letterSpacing: '-0.02em' }}
-            >
+            <h2 className="contact-heading font-serif">
               Tell us what your<br />
               delivery team<br />
               <em className="not-italic text-gold-gradient">needs to succeed.</em>
             </h2>
-            <p className="text-slate text-[15px] leading-relaxed font-light mb-12" style={{ lineHeight: 1.8 }}>
+            <p className="contact-lead">
               Share the role, experience range, domain and joining timeline. We respond with pre-screened profiles within 48 hours.
             </p>
 
-            <div className="space-y-6">
+            <div className="contact-details">
               {contacts.map((c) => (
-                <div key={c.name} className="flex flex-col gap-2 pb-6 border-b border-border last:border-0">
+                <div key={c.name} className="contact-detail">
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-gold">{c.role}</span>
                     <span className="text-[11px] font-bold text-charcoal">— {c.name}</span>
@@ -56,19 +46,15 @@ export default function Contact() {
                   <a href={`mailto:${c.email}`} className="text-[13px] text-slate hover:text-charcoal transition-colors">{c.email}</a>
                 </div>
               ))}
-              <div className="flex flex-col gap-1">
+              <div className="contact-detail contact-detail-location">
                 <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-gold">Location</span>
                 <span className="text-[14px] font-semibold text-charcoal">Hitech City, Hyderabad</span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right — Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.12 }}
-          >
+          <div>
             {submitted ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-20">
                 <div className="w-16 h-16 rounded-full bg-cream border border-gold/30 flex items-center justify-center mb-6">
@@ -80,7 +66,7 @@ export default function Contact() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="contact-form">
                 <div className="grid grid-cols-2 gap-5">
                   <div>
                     <label className="label-luxury">Full Name *</label>
@@ -145,7 +131,7 @@ export default function Contact() {
                 </p>
               </form>
             )}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

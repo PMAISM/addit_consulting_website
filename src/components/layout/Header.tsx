@@ -28,14 +28,14 @@ export default function Header() {
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-cream/97 backdrop-blur-md border-b border-border py-4 luxury-shadow'
-          : 'bg-transparent py-7'
+          ? 'bg-cream/98 backdrop-blur-md border-b border-border luxury-shadow'
+          : 'bg-[#071222]/45 backdrop-blur-[2px] border-b border-white/[0.04]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-8 md:px-12 lg:px-16 flex items-center justify-between">
+      <div className={`page-container header-shell ${scrolled ? 'header-shell-scrolled' : ''}`}>
 
         {/* Logo */}
-        <a href="#" className="flex items-center gap-3">
+        <a href="#" className="header-logo">
           <div
             className={`w-8 h-8 rounded flex items-center justify-center transition-all duration-500 ${
               scrolled ? 'bg-navy' : 'bg-gold'
@@ -62,14 +62,14 @@ export default function Header() {
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-10">
+        <nav className="header-nav">
           {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
               className={`text-[13px] font-medium tracking-tight transition-colors duration-300 ${
                 scrolled
-                  ? 'text-slate hover:text-charcoal'
+                  ? 'text-charcoal/80 hover:text-charcoal'
                   : 'text-white/72 hover:text-white'
               }`}
             >
@@ -79,12 +79,12 @@ export default function Header() {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden lg:flex items-center gap-5">
+        <div className="header-actions">
           <a
             href="#contact"
             className={`text-[13px] font-medium tracking-tight transition-colors duration-300 ${
               scrolled
-                ? 'text-slate hover:text-charcoal'
+                ? 'text-charcoal/80 hover:text-charcoal'
                 : 'text-white/72 hover:text-white'
             }`}
           >
@@ -98,7 +98,7 @@ export default function Header() {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
-          className={`lg:hidden p-2 transition-colors duration-300 ${
+          className={`header-mobile-toggle ${
             scrolled ? 'text-charcoal' : 'text-white'
           }`}
           aria-label="Toggle menu"
@@ -116,7 +116,7 @@ export default function Header() {
             exit={{ opacity: 0, height: 0 }}
             className="lg:hidden bg-cream border-t border-border overflow-hidden"
           >
-            <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-5">
+            <div className="page-container py-8 flex flex-col gap-5">
               {navLinks.map((l) => (
                 <a
                   key={l.href}

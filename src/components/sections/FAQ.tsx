@@ -1,6 +1,6 @@
 'use client'
-import { useRef, useState } from 'react'
-import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 
 const faqs = [
   { q: 'How quickly can you deliver shortlisted profiles?', a: 'For most requirements, we present an initial shortlist of 3–5 pre-screened, domain-validated profiles within 48 hours of receiving a detailed brief. Senior leadership roles typically take 3–5 business days to shortlist with appropriate rigour.' },
@@ -11,47 +11,34 @@ const faqs = [
 ]
 
 export default function FAQ() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
   const [open, setOpen] = useState<number | null>(null)
 
   return (
-    <section className="bg-cream py-32" ref={ref}>
-      <div className="max-w-4xl mx-auto px-8 md:px-12 lg:px-16">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="mb-16"
-        >
+    <section className="section-block section-block-cream faq-section">
+      <div className="page-container faq-container">
+        <div className="faq-intro">
           <div className="section-label mb-6">Frequently Asked</div>
-          <h2
-            className="font-serif font-light text-charcoal leading-[0.95] tracking-tight"
-            style={{ fontSize: 'clamp(42px, 5vw, 64px)', letterSpacing: '-0.02em' }}
-          >
+          <h2 className="section-heading font-serif">
             Questions we<br />
             <em className="not-italic text-gold-gradient">answer every day.</em>
           </h2>
-        </motion.div>
+        </div>
 
-        <div className="border-t border-border">
+        <div className="faq-list">
           {faqs.map((faq, i) => (
-            <motion.div
+            <div
               key={i}
-              initial={{ opacity: 0, y: 12 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.07 }}
-              className="border-b border-border"
+              className={`faq-item ${open === i ? 'faq-item-open' : ''}`}
             >
               <button
                 onClick={() => setOpen(open === i ? null : i)}
-                className="w-full flex items-center justify-between gap-6 py-7 text-left group"
+                className="faq-question group"
               >
-                <span className={`font-serif text-[18px] font-medium tracking-tight transition-colors ${open === i ? 'text-gold' : 'text-charcoal group-hover:text-gold'}`}>
+                <span className={`faq-question-text font-serif ${open === i ? 'text-gold' : 'text-charcoal group-hover:text-gold'}`}>
                   {faq.q}
                 </span>
-                <div className={`w-8 h-8 rounded-full border flex-shrink-0 flex items-center justify-center transition-all duration-300 ${open === i ? 'border-gold bg-gold' : 'border-border group-hover:border-gold'}`}>
-                  <span className={`text-lg leading-none ${open === i ? 'text-white' : 'text-slate group-hover:text-gold'} transition-colors`}>
+                <div className={`faq-plus ${open === i ? 'faq-plus-open' : ''}`}>
+                  <span>
                     {open === i ? '−' : '+'}
                   </span>
                 </div>
@@ -65,11 +52,11 @@ export default function FAQ() {
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <p className="pb-7 text-slate text-[15px] leading-relaxed font-light max-w-2xl" style={{ lineHeight: 1.8 }}>{faq.a}</p>
+                    <p className="faq-answer">{faq.a}</p>
                   </motion.div>
                 )}
               </AnimatePresence>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

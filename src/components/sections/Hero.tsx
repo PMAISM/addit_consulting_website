@@ -2,159 +2,313 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
-const stats = [
-  { value: '48h', label: 'First shortlist' },
-  { value: '500+', label: 'Enterprise engagements' },
-  { value: '95%', label: 'Interview success' },
+const pillars = [
+  'Multi-stage Screening',
+  'Domain-Aligned Talent',
+  'Flexible Joining',
+  'Enterprise Delivery Focus',
 ]
+
+function Check() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="flex-shrink-0">
+      <circle cx="7" cy="7" r="6" stroke="rgba(196,154,69,0.50)" strokeWidth="1" />
+      <path
+        d="M4.2 7.2l1.9 1.8 3.5-4"
+        stroke="#C49A45"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
 
 export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="hero-landing"
       style={{
-        background: `
-          radial-gradient(ellipse 65% 50% at 88% 12%, rgba(196,154,69,0.10) 0%, transparent 65%),
-          radial-gradient(ellipse 55% 70% at 5% 92%, rgba(4,10,22,0.55) 0%, transparent 55%),
-          linear-gradient(158deg, #0F2444 0%, #091828 55%, #040d1a 100%)
-        `,
+        backgroundImage: 'url(/hero-boardroom.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center center',
+        backgroundRepeat: 'no-repeat',
       }}
     >
-      {/* Fine architectural grid */}
+      {/* ── Directional overlay: left dark → right reveals image ── */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="hero-overlay"
         style={{
-          backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px)
-          `,
-          backgroundSize: '80px 80px',
+          background: `linear-gradient(
+            to right,
+            rgba(5,14,28,0.985) 0%,
+            rgba(5,14,28,0.965) 18%,
+            rgba(6,16,31,0.86) 38%,
+            rgba(7,18,34,0.48) 58%,
+            rgba(7,18,34,0.20) 70%,
+            rgba(7,18,34,0.06) 88%,
+            rgba(7,18,34,0.02) 100%
+          )`,
         }}
       />
 
-      {/* Warm ambient — upper right */}
+      {/* Top vignette — softens the ceiling join */}
       <div
-        className="absolute top-0 right-0 w-1/2 h-2/3 pointer-events-none"
+        className="hero-top-vignette"
         style={{
-          background:
-            'radial-gradient(ellipse at 100% 0%, rgba(196,154,69,0.08) 0%, transparent 62%)',
+          background: 'linear-gradient(to bottom, rgba(4,10,20,0.70) 0%, transparent 100%)',
         }}
       />
 
-      {/* Subtle film grain */}
-      <div
-        className="absolute inset-0 opacity-[0.018] pointer-events-none"
+      {/* ── Main content ─────────────────────────────────────── */}
+      <div className="hero-main">
+        <div className="hero-shell">
+          {/* Text block */}
+          <div className="hero-copy">
+
+            {/* Eyebrow */}
+            <div className="hero-eyebrow">
+              <div className="hero-eyebrow-line" />
+              <span
+                className="hero-eyebrow-text"
+                style={{ letterSpacing: '0.26em', color: 'rgba(196,154,69,0.70)' }}
+              >
+                Talent Delivery &amp; Workforce Augmentation
+              </span>
+            </div>
+
+            {/* Heading — classic editorial serif */}
+            <h1
+              className="hero-title font-serif"
+              style={{
+                fontSize: 'clamp(44px, 5vw, 76px)',
+                fontWeight: 400,
+                lineHeight: 1.02,
+                letterSpacing: '0',
+              }}
+            >
+              Right Talent.<br />
+              Right Domain.<br />
+              <span style={{ color: '#C49A45' }}>Right Time.</span>
+            </h1>
+
+            {/* Body */}
+            <p
+              className="hero-description"
+              style={{
+                fontSize: 'clamp(16px, 1.3vw, 18px)',
+                lineHeight: 1.68,
+                color: 'rgba(255,255,255,0.88)',
+                maxWidth: '520px',
+                fontWeight: 400,
+                textShadow: '0 2px 20px rgba(0,0,0,0.55)',
+              }}
+            >
+              We help enterprises accelerate delivery by providing pre-screened
+              Project Managers, Technical PMs, Scrum Masters and Delivery Leaders
+              who contribute from Day One.
+            </p>
+
+            {/* CTAs */}
+            <div className="hero-actions">
+              <a href="#contact" className="btn-hero-primary">
+                Request Talent
+                <ArrowRight size={15} />
+              </a>
+              <a href="#contact" className="btn-hero-secondary">
+                Schedule Consultation
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      {/* ── Floating delivery card ─────────────────────────── */}
+      <motion.div
+        initial={{ opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.95, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        className="hero-delivery-card"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")`,
+          bottom: '20%',
+          right: 'clamp(2rem, 4.5vw, 4.5rem)',
+          width: 'clamp(264px, 21vw, 318px)',
         }}
-      />
-
-      {/* Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-8 md:px-12 lg:px-16 py-40">
-        <div className="max-w-[700px]">
-
-          {/* Eyebrow */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-3 mb-9"
-          >
-            <div className="w-8 h-px bg-gold flex-shrink-0" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-gold/72">
-              Talent Delivery &amp; Workforce Augmentation
+      >
+        <div
+          style={{
+            background: 'rgba(6,13,26,0.90)',
+            backdropFilter: 'blur(28px)',
+            WebkitBackdropFilter: 'blur(28px)',
+            border: '1px solid rgba(255,255,255,0.08)',
+            borderTop: '1px solid rgba(196,154,69,0.36)',
+            borderRadius: '12px',
+            padding: '24px 26px 22px',
+            boxShadow:
+              '0 32px 72px rgba(0,0,0,0.58), 0 8px 22px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.06)',
+          }}
+        >
+          {/* Card header */}
+          <div className="flex items-center justify-between mb-4">
+            <span
+              className="text-[9px] font-bold uppercase"
+              style={{ letterSpacing: '0.22em', color: 'rgba(196,154,69,0.70)' }}
+            >
+              Enterprise Delivery Request
             </span>
-          </motion.div>
+            <div className="flex items-center gap-1.5">
+              <div
+                className="w-1.5 h-1.5 rounded-full"
+                style={{
+                  background: '#34d399',
+                  boxShadow: '0 0 6px rgba(52,211,153,0.70)',
+                }}
+              />
+              <span
+                className="text-[9px] font-medium"
+                style={{ color: 'rgba(255,255,255,0.30)' }}
+              >
+                Active
+              </span>
+            </div>
+          </div>
 
-          {/* Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.95, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-serif font-light text-white leading-[1.0] mb-8"
-            style={{ fontSize: 'clamp(52px, 6vw, 88px)', letterSpacing: '-0.025em' }}
-          >
-            Right Talent.
-            <br />
-            Right Domain.
-            <br />
-            <em className="not-italic" style={{ color: '#C49A45' }}>Right Time.</em>
-          </motion.h1>
-
-          {/* Gold rule */}
-          <motion.div
-            initial={{ opacity: 0, scaleX: 0 }}
-            animate={{ opacity: 1, scaleX: 1 }}
-            transition={{ duration: 0.55, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="w-12 h-px bg-gold mb-8 origin-left"
+          {/* Thin rule */}
+          <div
+            style={{
+              height: '1px',
+              background: 'rgba(255,255,255,0.06)',
+              marginBottom: '16px',
+            }}
           />
 
-          {/* Body */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.38 }}
-            className="font-light mb-10 max-w-[540px]"
+          {/* Rows */}
+          <div className="space-y-3 mb-4">
+            {[
+              { k: 'Role',    v: 'Senior Program Manager' },
+              { k: 'Domain',  v: 'BFSI & Insurance' },
+              { k: 'Joining', v: 'Immediate Joining' },
+            ].map((row) => (
+              <div
+                key={row.k}
+                className="flex items-baseline justify-between gap-4"
+              >
+                <span
+                  className="text-[10px] font-semibold uppercase flex-shrink-0"
+                  style={{
+                    letterSpacing: '0.10em',
+                    color: 'rgba(255,255,255,0.26)',
+                  }}
+                >
+                  {row.k}
+                </span>
+                <span
+                  className="text-[12px] font-medium text-right"
+                  style={{
+                    color: 'rgba(255,255,255,0.82)',
+                    letterSpacing: '-0.01em',
+                  }}
+                >
+                  {row.v}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Thin rule */}
+          <div
             style={{
-              fontSize: '17px',
-              lineHeight: 1.75,
-              color: 'rgba(255,255,255,0.56)',
+              height: '1px',
+              background: 'rgba(255,255,255,0.06)',
+              marginBottom: '14px',
             }}
-          >
-            We help enterprises accelerate delivery by providing pre-screened
-            Project Managers, Technical PMs, Scrum Masters and Delivery Leaders
-            who contribute from Day One.
-          </motion.p>
+          />
 
-          {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.48 }}
-            className="flex flex-wrap gap-4 mb-16"
-          >
-            <a href="#contact" className="btn-hero-primary">
-              Request Talent
-              <ArrowRight size={15} />
-            </a>
-            <a href="#contact" className="btn-hero-secondary">
-              Schedule Consultation
-            </a>
-          </motion.div>
+          {/* Status */}
+          <div className="flex items-center gap-2.5">
+            <Check />
+            <span
+              className="text-[11px] font-medium"
+              style={{ color: 'rgba(255,255,255,0.44)' }}
+            >
+              Screening Completed
+            </span>
+          </div>
+        </div>
+      </motion.div>
 
-          {/* Stats strip */}
+      {/* ── Bottom pillars strip ───────────────────────────── */}
+      <div
+        className="hero-pillars"
+        style={{
+          borderTop: '1px solid rgba(255,255,255,0.08)',
+          background: 'rgba(5,12,24,0.78)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+        }}
+      >
+        <div className="hero-pillars-shell">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.62 }}
-            className="flex items-start pt-8"
-            style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}
+            transition={{ duration: 0.8, delay: 0.55 }}
           >
-            {stats.map((stat, i) => (
-              <div
-                key={stat.label}
-                className={`flex-1 ${i > 0 ? 'pl-6' : ''} ${i < stats.length - 1 ? 'pr-6' : ''}`}
-                style={i > 0 ? { borderLeft: '1px solid rgba(255,255,255,0.08)' } : {}}
-              >
-                <p
-                  className="font-serif font-light text-white mb-1.5"
-                  style={{ fontSize: '30px', letterSpacing: '-0.02em' }}
+            {/* Desktop — horizontal with dividers */}
+            <div className="hidden md:flex items-stretch">
+              {pillars.map((p, i) => (
+                <div
+                  key={p}
+                  className="flex items-center gap-2.5 flex-1 py-5 px-6"
+                  style={
+                    i > 0
+                      ? { borderLeft: '1px solid rgba(255,255,255,0.08)' }
+                      : undefined
+                  }
                 >
-                  {stat.value}
-                </p>
-                <p
-                  className="text-[10px] font-bold uppercase"
-                  style={{ letterSpacing: '0.15em', color: 'rgba(255,255,255,0.35)' }}
-                >
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </motion.div>
+                  <Check />
+                  <span
+                    className="text-[11px] font-semibold uppercase whitespace-nowrap"
+                    style={{
+                      letterSpacing: '0.07em',
+                      color: 'rgba(255,255,255,0.48)',
+                    }}
+                  >
+                    {p}
+                  </span>
+                </div>
+              ))}
+            </div>
 
+            {/* Mobile — 2×2 grid */}
+            <div className="md:hidden grid grid-cols-2">
+              {pillars.map((p, i) => (
+                <div
+                  key={p}
+                  className="flex items-center gap-2 py-4 px-4"
+                  style={{
+                    borderLeft: i % 2 !== 0 ? '1px solid rgba(255,255,255,0.08)' : undefined,
+                    borderTop: i > 1 ? '1px solid rgba(255,255,255,0.08)' : undefined,
+                  }}
+                >
+                  <Check />
+                  <span
+                    className="text-[10px] font-semibold uppercase"
+                    style={{
+                      letterSpacing: '0.06em',
+                      color: 'rgba(255,255,255,0.46)',
+                    }}
+                  >
+                    {p}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
+
     </section>
   )
 }
