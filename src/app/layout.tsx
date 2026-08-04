@@ -33,11 +33,14 @@ export const metadata: Metadata = {
     title: 'ADDIT Solutions | Right Talent. Right Domain. Right Time.',
     description: 'Enterprise talent delivery for Project Managers, Scrum Masters, Technical PMs and Delivery Leaders.',
     type: 'website',
+    url: 'https://www.additsol.com',
+    images: [{ url: 'https://www.additsol.com/hero-boardroom.png', width: 1200, height: 630, alt: 'ADDIT Solutions' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'ADDIT Solutions | Enterprise Talent Delivery',
     description: 'Pre-screened delivery professionals for enterprise teams.',
+    images: ['https://www.additsol.com/hero-boardroom.png'],
   },
 }
 
