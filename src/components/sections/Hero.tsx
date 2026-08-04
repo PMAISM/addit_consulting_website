@@ -117,7 +117,7 @@ export default function Hero() {
                 <ArrowRight size={15} />
               </a>
               <a
-                href="https://wa.me/919392590385"
+                href="https://wa.me/918074038232"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-hero-secondary"

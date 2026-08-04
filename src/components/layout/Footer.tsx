@@ -37,7 +37,7 @@ export default function Footer() {
           {/* Contact */}
           <div className="footer-col">
             <p className="footer-title">Contact</p>
-            <a href="tel:+919392590385" className="footer-link">+91 93925 90385</a>
+            <a href="tel:+918074038232" className="footer-link">+91 80740 38232</a>
             <a href="mailto:hemalatha@additsol.com" className="footer-link break-all">hemalatha@additsol.com</a>
             <a href="mailto:contact@additsol.com" className="footer-link break-all">contact@additsol.com</a>
           </div>

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 const contacts = [
-  { role: 'IT Head Sales', name: 'Hemalatha', phone: '+91 93925 90385', emails: ['hemalatha@additsol.com', 'contact@additsol.com'] },
+  { role: 'IT Head Sales', name: 'Hemalatha', phone: '+91 80740 38232', emails: ['hemalatha@additsol.com', 'contact@additsol.com'] },
 ]
 
 export default function Contact() {
