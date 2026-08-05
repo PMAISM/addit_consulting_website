@@ -4,7 +4,7 @@ export default function Logo({ inverted = false, height = 40 }: { inverted?: boo
 
   return (
     <svg
-      viewBox="0 0 220 52"
+      viewBox="0 0 190 52"
       height={height}
       width="auto"
       xmlns="http://www.w3.org/2000/svg"
@@ -26,7 +26,7 @@ export default function Logo({ inverted = false, height = 40 }: { inverted?: boo
         DD
       </text>
       <text
-        x="148"
+        x="112"
         y="30"
         fontFamily="Arial Black, Arial, sans-serif"
         fontSize="22"
