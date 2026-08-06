@@ -13,24 +13,29 @@ export default function Logo({ inverted = false, height = 40 }: { inverted?: boo
       {/* Triangle — the A */}
       <polygon points="0,58 28,2 56,58" fill={primary} />
 
-      {/* First D — outer arc (Z = left bar), inner counter arc = hollow D */}
-      {/* Outer: center (63,31) r=27 → rightmost x=90. Inner: rx=15 ry=21 → rightmost x=84. Stroke ~6px all sides */}
+      {/*
+        Each D: outer elliptical arc (rx=35, ry=27) sweeps clockwise from top to bottom.
+        Z closes with a straight left bar. Inner counter (rx=19, ry=19) punched out via evenodd.
+        Outer rightmost: x+35. Inner rightmost: (x+8)+19 = x+27. Stroke ~8px all sides.
+      */}
+
+      {/* First D */}
       <path
         fillRule="evenodd"
-        d="M 63,4 A 27,27 0 0,1 63,58 Z M 69,10 A 15,21 0 0,1 69,52 Z"
+        d="M 63,4 A 35,27 0 0,1 63,58 Z M 71,12 A 19,19 0 0,1 71,50 Z"
         fill={primary}
       />
 
       {/* Second D */}
       <path
         fillRule="evenodd"
-        d="M 95,4 A 27,27 0 0,1 95,58 Z M 101,10 A 15,21 0 0,1 101,52 Z"
+        d="M 103,4 A 35,27 0 0,1 103,58 Z M 111,12 A 19,19 0 0,1 111,50 Z"
         fill={primary}
       />
 
       {/* IT superscript */}
       <text
-        x="126"
+        x="142"
         y="25"
         fontFamily="Arial Black, Arial, sans-serif"
         fontSize="19"
