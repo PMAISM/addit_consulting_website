@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 const metrics = [
   { value: 48, suffix: 'h', label: 'First shortlist delivered', sub: 'From requirement brief to curated profiles' },
   { value: 95, suffix: '%', label: 'Interview-to-offer rate', sub: 'Across all engagements and experience levels' },
-  { value: 500, suffix: '+', label: 'Enterprise engagements', sub: 'Across India\'s leading delivery organisations' },
+  { value: 50, suffix: '+', label: 'Enterprise engagements', sub: 'Across India\'s leading delivery organisations' },
   { value: 10, suffix: '+', label: 'Industry domains served', sub: 'BFSI, Technology, Healthcare, Retail and more' },
 ]
 
