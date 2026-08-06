@@ -100,6 +100,9 @@ export default function Contact() {
                       <option>Delivery Manager</option>
                       <option>Delivery Leader</option>
                       <option>PMO Professional</option>
+                      <option>AI Project Management</option>
+                      <option>Project Coordinator</option>
+                      <option>Other</option>
                     </select>
                   </div>
                   <div>
