@@ -27,7 +27,7 @@ const libreBaskerville = Libre_Baskerville({
 
 export const metadata: Metadata = {
   title: 'ADDIT Solutions | Enterprise Talent Delivery Partner',
-  description: 'ADDIT Solutions helps Fortune 500 enterprises accelerate delivery by providing pre-screened Project Managers, Technical PMs, Scrum Masters and Delivery Leaders.',
+  description: 'ADDIT Solutions helps Fortune 500 enterprises accelerate delivery by providing pre-screened Project Managers, AI Project Managers, Technical PMs, Scrum Masters and Delivery Leaders.',
   keywords: 'enterprise talent delivery, project manager staffing, scrum master, program manager, workforce augmentation, delivery leader',
   openGraph: {
     title: 'ADDIT Solutions | Right Talent. Right Domain. Right Time.',

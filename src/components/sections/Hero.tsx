@@ -106,7 +106,7 @@ export default function Hero() {
               }}
             >
               We help enterprises accelerate delivery by providing pre-screened
-              Project Managers, Technical PMs, Scrum Masters and Delivery Leaders
+              Project Managers, AI Project Managers, Technical PMs, Scrum Masters and Delivery Leaders
               who contribute from Day One.
             </p>
 
