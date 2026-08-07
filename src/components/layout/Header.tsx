@@ -28,9 +28,9 @@ export default function Header() {
           <Image
             src="/logo.png"
             alt="ADDIT Solutions"
-            height={67}
-            width={80}
-            className="h-[44px] w-auto object-contain lg:h-[56px] [mix-blend-mode:multiply]"
+            height={134}
+            width={160}
+            className="h-[60px] w-auto object-contain lg:h-[80px] [mix-blend-mode:multiply]"
             priority
           />
         </a>
