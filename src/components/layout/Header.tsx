@@ -19,7 +19,7 @@ export default function Header() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-0 inset-x-0 z-50 bg-[#F7F5F0] border-b border-[#E6E1D8] shadow-[0_2px_12px_rgba(13,32,61,0.07)]"
+      className="fixed top-0 inset-x-0 z-50 bg-white border-b border-[#E6E1D8] shadow-[0_2px_12px_rgba(13,32,61,0.07)]"
     >
       <div className="page-container header-shell">
 
@@ -30,7 +30,7 @@ export default function Header() {
             alt="ADDIT Solutions"
             height={134}
             width={160}
-            className="h-[60px] w-auto object-contain lg:h-[80px] [mix-blend-mode:multiply]"
+            className="h-[60px] w-auto object-contain lg:h-[80px]"
             priority
           />
         </a>
