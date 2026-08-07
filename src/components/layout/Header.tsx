@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
-import Logo from '@/components/ui/Logo'
+import Image from 'next/image'
 
 const navLinks = [
   { label: 'About', href: '#about' },
@@ -12,32 +12,27 @@ const navLinks = [
 ]
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 72)
-    handler()
-    window.addEventListener('scroll', handler, { passive: true })
-    return () => window.removeEventListener('scroll', handler)
-  }, [])
 
   return (
     <motion.header
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'bg-cream/98 backdrop-blur-md border-b border-border luxury-shadow'
-          : 'bg-[#071222]/45 backdrop-blur-[2px] border-b border-white/[0.04]'
-      }`}
+      className="fixed top-0 inset-x-0 z-50 bg-[#F7F5F0] border-b border-[#E6E1D8] shadow-[0_2px_12px_rgba(13,32,61,0.07)]"
     >
-      <div className={`page-container header-shell ${scrolled ? 'header-shell-scrolled' : ''}`}>
+      <div className="page-container header-shell">
 
         {/* Logo */}
         <a href="#" className="header-logo">
-          <Logo inverted={!scrolled} height={38} />
+          <Image
+            src="/logo.png"
+            alt="ADDIT Solutions"
+            height={67}
+            width={80}
+            className="h-[44px] w-auto object-contain lg:h-[56px]"
+            priority
+          />
         </a>
 
         {/* Desktop nav */}
@@ -46,11 +41,7 @@ export default function Header() {
             <a
               key={l.href}
               href={l.href}
-              className={`text-[13px] font-medium tracking-tight transition-colors duration-300 ${
-                scrolled
-                  ? 'text-charcoal/80 hover:text-charcoal'
-                  : 'text-white/72 hover:text-white'
-              }`}
+              className="text-[13px] font-medium tracking-tight text-charcoal/80 hover:text-charcoal transition-colors duration-300"
             >
               {l.label}
             </a>
@@ -61,11 +52,7 @@ export default function Header() {
         <div className="header-actions">
           <a
             href="#contact"
-            className={`text-[13px] font-medium tracking-tight transition-colors duration-300 ${
-              scrolled
-                ? 'text-charcoal/80 hover:text-charcoal'
-                : 'text-white/72 hover:text-white'
-            }`}
+            className="text-[13px] font-medium tracking-tight text-charcoal/80 hover:text-charcoal transition-colors duration-300"
           >
             Contact
           </a>
@@ -77,9 +64,7 @@ export default function Header() {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
-          className={`header-mobile-toggle ${
-            scrolled ? 'text-charcoal' : 'text-white'
-          }`}
+          className="header-mobile-toggle text-charcoal"
           aria-label="Toggle menu"
         >
           {open ? <X size={20} /> : <Menu size={20} />}

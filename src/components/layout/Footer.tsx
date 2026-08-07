@@ -1,15 +1,22 @@
 'use client'
-import Logo from '@/components/ui/Logo'
+import Image from 'next/image'
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="page-container">
         <div className="footer-main">
-          {/* Brand */}
+          {/* Brand — logo.png has white bg; replace with transparent variant when available */}
           <div className="footer-brand">
-            <div className="mb-6">
-              <Logo inverted height={44} />
+            <div className="mb-6 inline-block rounded bg-white/10 p-1">
+              <Image
+                src="/logo.png"
+                alt="ADDIT Solutions"
+                height={44}
+                width={Math.round(44 * (1280 / 1070))}
+                style={{ height: 44, width: 'auto' }}
+                className="object-contain"
+              />
             </div>
             <p className="footer-copy">
               We don&apos;t just fill positions — we build delivery capacity that drives measurable results for enterprise organisations.
