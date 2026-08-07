@@ -30,7 +30,7 @@ export default function Header() {
             alt="ADDIT Solutions"
             height={67}
             width={80}
-            className="h-[44px] w-auto object-contain lg:h-[56px]"
+            className="h-[44px] w-auto object-contain lg:h-[56px] [mix-blend-mode:multiply]"
             priority
           />
         </a>
