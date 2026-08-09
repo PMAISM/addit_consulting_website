@@ -2,6 +2,8 @@
 import { useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
+const GOOGLE_SHEET_URL = process.env.NEXT_PUBLIC_GOOGLE_SHEET_URL ?? ''
+
 const contacts = [
   { role: 'IT Head Sales', name: 'Hemalatha', phone: '+91 80740 38232', emails: ['hemalatha@additsol.com', 'contact@additsol.com'] },
 ]
@@ -9,13 +11,33 @@ const contacts = [
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setLoading(true)
-    await new Promise(r => setTimeout(r, 1400))
-    setLoading(false)
-    setSubmitted(true)
+    setError('')
+    const form = e.currentTarget
+    const data = {
+      fullName: (form.elements.namedItem('fullName') as HTMLInputElement).value,
+      company: (form.elements.namedItem('company') as HTMLInputElement).value,
+      workEmail: (form.elements.namedItem('workEmail') as HTMLInputElement).value,
+      phone: (form.elements.namedItem('phone') as HTMLInputElement).value,
+      roleRequired: (form.elements.namedItem('roleRequired') as HTMLSelectElement).value,
+      joiningTimeline: (form.elements.namedItem('joiningTimeline') as HTMLSelectElement).value,
+      requirementDetails: (form.elements.namedItem('requirementDetails') as HTMLTextAreaElement).value,
+    }
+    try {
+      await fetch(GOOGLE_SHEET_URL, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      })
+      setSubmitted(true)
+    } catch {
+      setError('Something went wrong. Please try again or email us directly.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -71,27 +93,27 @@ export default function Contact() {
                 <div className="grid grid-cols-2 gap-5">
                   <div>
                     <label className="label-luxury">Full Name *</label>
-                    <input required type="text" placeholder="Your name" className="input-luxury" />
+                    <input required name="fullName" type="text" placeholder="Your name" className="input-luxury" />
                   </div>
                   <div>
                     <label className="label-luxury">Company *</label>
-                    <input required type="text" placeholder="Company name" className="input-luxury" />
+                    <input required name="company" type="text" placeholder="Company name" className="input-luxury" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-5">
                   <div>
                     <label className="label-luxury">Work Email *</label>
-                    <input required type="email" placeholder="name@company.com" className="input-luxury" />
+                    <input required name="workEmail" type="email" placeholder="name@company.com" className="input-luxury" />
                   </div>
                   <div>
                     <label className="label-luxury">Phone *</label>
-                    <input required type="tel" placeholder="+91 98765 43210" className="input-luxury" />
+                    <input required name="phone" type="tel" placeholder="+91 98765 43210" className="input-luxury" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-5">
                   <div>
                     <label className="label-luxury">Role Required *</label>
-                    <select required className="input-luxury">
+                    <select required name="roleRequired" className="input-luxury">
                       <option value="">Select role</option>
                       <option>Project Manager</option>
                       <option>Technical Project Manager</option>
@@ -107,7 +129,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <label className="label-luxury">Joining Timeline *</label>
-                    <select required className="input-luxury">
+                    <select required name="joiningTimeline" className="input-luxury">
                       <option value="">Select timeline</option>
                       <option>Immediate</option>
                       <option>Under 15 Days</option>
@@ -118,11 +140,13 @@ export default function Contact() {
                 <div>
                   <label className="label-luxury">Requirement Details</label>
                   <textarea
+                    name="requirementDetails"
                     rows={5}
                     placeholder="Experience level, domain context, number of resources and any specific requirements..."
                     className="input-luxury resize-none"
                   />
                 </div>
+                {error && <p className="text-center text-[12px] text-red-500">{error}</p>}
                 <button type="submit" disabled={loading} className="btn-gold disabled:opacity-60">
                   {loading ? (
                     <div className="w-5 h-5 border-2 border-white/40 border-t-white rounded-full animate-spin" />
