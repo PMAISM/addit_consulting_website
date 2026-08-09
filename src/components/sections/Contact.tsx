@@ -2,7 +2,6 @@
 import { useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
-const GOOGLE_SHEET_URL = process.env.NEXT_PUBLIC_GOOGLE_SHEET_URL ?? ''
 
 const contacts = [
   { role: 'IT Head Sales', name: 'Hemalatha', phone: '+91 80740 38232', emails: ['hemalatha@additsol.com', 'contact@additsol.com'] },
@@ -28,8 +27,9 @@ export default function Contact() {
       requirementDetails: (form.elements.namedItem('requirementDetails') as HTMLTextAreaElement).value,
     }
     try {
-      await fetch(GOOGLE_SHEET_URL, {
+      await fetch('/api/contact', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       })
       setSubmitted(true)
